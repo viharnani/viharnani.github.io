@@ -68,6 +68,19 @@ h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
 .skills div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}
 .skills h4{margin:0 0 8px;font-size:14px;color:var(--accent);font-family:var(--mono);font-weight:600}
 .skills p{margin:0;color:#cbd5e4;font-size:15px}
+.cases{display:grid;gap:22px}
+.case{border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:var(--panel)}
+.case .eyebrow{margin-bottom:6px;font-size:12px}
+.case h3{margin:0 0 10px;font-size:19px}
+.case p{margin:0 0 10px;color:#cbd5e4;font-size:15px}
+.case p:last-child{margin-bottom:0}
+.case b{color:var(--ink)}
+code{font-family:var(--mono);font-size:.88em;color:var(--amber);background:#0b1220;border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 16px}
+.flow span{font-family:var(--mono);font-size:13px;background:#0b1220;border:1px solid var(--line);border-radius:8px;padding:8px 12px;line-height:1.3;color:var(--ink)}
+.flow small{color:var(--muted);font-size:11px}
+.flow i{font-style:normal;color:var(--accent)}
+.card p{color:#cbd5e4;font-size:15px;margin:0 0 10px}
 .contact{text-align:center;padding:80px 0}
 .contact h2{font-size:34px}
 .contact .cta{justify-content:center;margin-top:20px}
@@ -90,6 +103,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     <a class="brand" href="#top">Vihar<span>.</span>N</a>
     <ul>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#production">Production</a></li>
+      <li><a href="#opensource">Open source</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -110,8 +125,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     </div>
     <div class="stats" aria-label="Highlights">
       <div class="stat"><b>BMS → SQL</b><span>CDC pipelines into analytics</span></div>
-      <div class="stat"><b>BACnet</b><span>Open-source port, upstream PR approved</span></div>
-      <div class="stat"><b>4</b><span>Global hackathon builds in 2026</span></div>
+      <div class="stat"><b>52M+</b><span>Message backlog recovered in production</span></div>
+      <div class="stat"><b>Apache</b><span>Superset fix merged upstream</span></div>
       <div class="stat"><b>₹ / kWh</b><span>Every insight priced in money</span></div>
     </div>
   </div>
@@ -204,6 +219,93 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
         </div>
       </article>
 
+    </div>
+  </div>
+</section>
+
+<section id="production">
+  <div class="wrap">
+    <h2>Production data engineering</h2>
+    <p class="sub">What it takes to keep building-energy data flowing in production: real problems from my day job, with client details removed.</p>
+    <div class="cases">
+      <article class="case">
+        <p class="eyebrow">Architecture</p>
+        <h3>From BMS databases to dashboards in near real time</h3>
+        <div class="flow" aria-label="Pipeline: MySQL to Debezium to Kafka to JDBC sink to PostgreSQL to Superset">
+          <span>MySQL<br><small>BMS &amp; app modules</small></span><i>→</i>
+          <span>Debezium<br><small>binlog CDC</small></span><i>→</i>
+          <span>Kafka Connect<br><small>topics</small></span><i>→</i>
+          <span>JDBC sink<br><small>upserts</small></span><i>→</i>
+          <span>PostgreSQL<br><small>reporting DB</small></span><i>→</i>
+          <span>Superset<br><small>energy · billing · KPIs</small></span>
+        </div>
+        <p>Operational MySQL databases (trend data from building systems, plus asset, tenant and facility modules) are streamed with change data capture into a PostgreSQL reporting database. There, triggers, stored procedures, pg_cron jobs and materialized views enrich raw rows into analytics-ready tables for Superset dashboards: energy monitoring, tenant billing, chiller and cooling performance, and executive KPIs across multi-building sites.</p>
+      </article>
+
+      <div class="grid2">
+        <article class="case">
+          <p class="eyebrow">Problem → fix</p>
+          <h3>Binlog expiry took down every source connector</h3>
+          <p><b>Problem:</b> when MySQL purged binary logs before Debezium had read them, all source connectors failed at once and dashboards went stale.</p>
+          <p><b>Fix:</b> reset connector offsets and restarted from the current position using schema-only snapshots. Then backfilled the gap from MySQL exports into PostgreSQL with <code>\COPY</code> and <code>ON CONFLICT DO NOTHING</code>, followed by enrichment passes.</p>
+          <p><b>Result:</b> pipelines recovered without re-streaming history, and a repeatable runbook for the next time.</p>
+        </article>
+        <article class="case">
+          <p class="eyebrow">Problem → fix</p>
+          <h3>A 52-million-message snapshot flood</h3>
+          <p><b>Problem:</b> a connector restarted with <code>snapshot.mode: initial</code> re-read entire multi-year trend tables, building up 52M+ messages of consumer lag.</p>
+          <p><b>Fix:</b> reset sink offsets to latest, moved connectors on large tables to <code>schema_only</code>, and handled history through controlled bulk backfills instead of streaming.</p>
+          <p><b>Result:</b> lag cleared, and large-table snapshots can no longer flood the cluster.</p>
+        </article>
+        <article class="case">
+          <p class="eyebrow">Problem → fix</p>
+          <h3>Rebuilding a corrupted Kafka Connect setup</h3>
+          <p><b>Problem:</b> a bad configuration change broke the sink connectors. Duplicate-key violations, missing primary keys and <code>schemas.enable</code> converter mismatches stopped data landing in PostgreSQL.</p>
+          <p><b>Fix:</b> reinstalled the Confluent JDBC sink plugin, aligned converter settings end to end, added primary-key constraints and made sinks idempotent upserts.</p>
+          <p><b>Result:</b> a clean, consistent pipeline that tolerates replays.</p>
+        </article>
+        <article class="case">
+          <p class="eyebrow">Problem → fix</p>
+          <h3>Dashboards that saturated disk I/O</h3>
+          <p><b>Problem:</b> full-history materialized-view refreshes on pg_cron were saturating disk IOPS. Raw sensor tables had grown past 750M rows.</p>
+          <p><b>Fix:</b> switched to incremental refreshes every few hours, retired unused views, dropped redundant indexes and planned a table swap to trim raw history.</p>
+          <p><b>Result:</b> fresh dashboards without starving the server.</p>
+        </article>
+        <article class="case">
+          <p class="eyebrow">Data quality</p>
+          <h3>Tenants billed to the wrong zone</h3>
+          <p><b>Problem:</b> billing procedures used <code>DISTINCT ON</code> without an <code>ORDER BY</code> or a soft-delete filter, so tenant-to-meter mapping could change from run to run.</p>
+          <p><b>Fix:</b> found the root cause, added deterministic ordering and deleted-row filters, and built a reporting map that disambiguates tenants with the same name across buildings.</p>
+          <p><b>Result:</b> billing you can explain to a tenant.</p>
+        </article>
+        <article class="case">
+          <p class="eyebrow">Now</p>
+          <h3>Designing multi-tenant analytics</h3>
+          <p>The application is moving to a shared schema with a tenant ID on every table. I own the reporting side: carrying tenant IDs through CDC, tenant-scoped Superset access through the app's token login, and an all-tenant view for admins.</p>
+          <p>Also building a lean CDC stack on a resource-constrained production server, turning slow MySQL dashboard queries into flat PostgreSQL tables.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="opensource">
+  <div class="wrap">
+    <h2>Open-source contributions</h2>
+    <p class="sub">Fixes merged into, or approved by, the projects the building and data world runs on.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Apache Superset</h3>
+        <p class="meta">Merged · PR #43238</p>
+        <p>Fixed bar-chart value labels for stacked groups when <code>stackDimension</code> is set (issue #33882), in the dashboard tool I use every day.</p>
+        <a href="https://github.com/apache/superset/pull/43238" target="_blank" rel="noopener">View PR →</a>
+      </div>
+      <div class="card">
+        <h3>bacnet-stack</h3>
+        <p class="meta">Approved by the maintainer · PR #1644</p>
+        <p>Added a QNX 8.0 port of the BACnet MS/TP data link, including a real-time RS-485 driver and build integration.</p>
+        <a href="https://github.com/bacnet-stack/bacnet-stack/pull/1644" target="_blank" rel="noopener">View PR →</a>
+      </div>
     </div>
   </div>
 </section>
