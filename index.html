@@ -108,7 +108,6 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     <a class="brand" href="#top">Vihar<span>.</span>N</a>
     <ul>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#production">Production</a></li>
       <li><a href="#opensource">Open source</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -130,7 +129,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     </div>
     <div class="stats" aria-label="Highlights">
       <div class="stat"><b>BMS → SQL</b><span>CDC pipelines into analytics</span></div>
-      <div class="stat"><b>52M+</b><span>Message backlog recovered in production</span></div>
+      <div class="stat"><b>BACnet</b><span>Open-source port, upstream PR approved</span></div>
       <div class="stat"><b>Apache</b><span>Superset fix merged upstream</span></div>
       <div class="stat"><b>₹ / kWh</b><span>Every insight priced in money</span></div>
     </div>
@@ -224,27 +223,6 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
         </div>
       </article>
 
-    </div>
-  </div>
-</section>
-
-<section id="production">
-  <div class="wrap">
-    <h2>Production impact</h2>
-    <p class="sub">At my day job I run the data pipelines behind a multi-building energy and tenant-billing platform.</p>
-    <div class="case">
-      <div class="flow" aria-label="Pipeline: MySQL to Debezium to Kafka Connect to PostgreSQL to Superset">
-        <span>MySQL<br><small>BMS &amp; app data</small></span><i>→</i>
-        <span>Debezium + Kafka<br><small>CDC</small></span><i>→</i>
-        <span>PostgreSQL<br><small>reporting DB</small></span><i>→</i>
-        <span>Superset<br><small>energy · billing · KPIs</small></span>
-      </div>
-      <div class="impact">
-        <div><b>52M+</b><span>message backlog cleared after a snapshot flood, with safeguards so it can't recur</span></div>
-        <div><b>750M+</b><span>row sensor tables kept fast with incremental refreshes instead of full reloads</span></div>
-        <div><b>0</b><span>random tenant assignments in billing after fixing a non-deterministic mapping bug</span></div>
-        <div><b>Multi-tenant</b><span>analytics design I own as the platform moves to a shared schema</span></div>
-      </div>
     </div>
   </div>
 </section>
