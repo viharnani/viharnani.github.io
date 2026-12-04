@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vihar N — Data engineer for building energy</title>
+<meta name="description" content="Vihar N is a data engineer in Bengaluru who turns building management system (BMS) data into energy savings: CDC pipelines, analytics, BACnet, and AI agents for facility teams.">
+<meta property="og:title" content="Vihar N — Data engineer for building energy">
+<meta property="og:description" content="Turning BMS data into energy savings. Projects: Ghost in the Plant Room, PlantLink (BACnet MS/TP on QNX), Plant Room (Rovo agent), Bolo Khata.">
+<meta property="og:image" content="https://viharnani.github.io/assets/ghost.jpg">
+<meta property="og:url" content="https://viharnani.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1220'/><path d='M55 12 28 56h20l-6 32 30-46H52z' fill='%2334d399'/></svg>">
+<style>
+:root{--bg:#0b1220;--panel:#111a2c;--line:#1f2b44;--ink:#e7edf7;--muted:#93a1b8;--accent:#34d399;--amber:#fbbf24;--mono:ui-monospace,"Cascadia Code",Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,18,32,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
+nav .brand{font-weight:700;color:var(--ink);letter-spacing:.01em}
+nav .brand span{color:var(--accent)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{color:var(--muted)} nav ul a:hover{color:var(--ink);text-decoration:none}
+header.hero{padding:88px 0 64px;position:relative;overflow:hidden}
+header.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle,#34d39922,transparent 65%);pointer-events:none}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em;max-width:820px}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:19px;color:var(--muted);max-width:680px;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;background:var(--panel)}
+.btn:hover{border-color:var(--accent);text-decoration:none}
+.btn.primary{background:var(--accent);color:#06281b;border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:52px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.stat b{display:block;font-family:var(--mono);font-size:22px;color:var(--ink)}
+.stat span{font-size:13px;color:var(--muted)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 30px;max-width:680px}
+.projects{display:grid;gap:22px}
+.proj{display:grid;grid-template-columns:1.05fr 1fr;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.proj:nth-child(even){grid-template-columns:1fr 1.05fr}
+.proj:nth-child(even) .shot{order:2}
+.shot{background:#060b14;display:flex;align-items:center;justify-content:center;min-height:240px}
+.shot img{width:100%;height:auto;display:block}
+.body{padding:26px 28px}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--amber);border:1px solid #fbbf2444;border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.proj h3{font-size:22px;margin:0 0 8px}
+.proj p{margin:0 0 12px;color:#cbd5e4}
+.proj ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:15px}
+.proj li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.chips span{font-family:var(--mono);font-size:12px;color:var(--muted);background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:var(--panel)}
+.card h3{margin:0 0 4px;font-size:19px}
+.meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 12px}
+.card ul{margin:0;padding-left:18px;color:#cbd5e4}
+.card li{margin:5px 0}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.skills div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}
+.skills h4{margin:0 0 8px;font-size:14px;color:var(--accent);font-family:var(--mono);font-weight:600}
+.skills p{margin:0;color:#cbd5e4;font-size:15px}
+.contact{text-align:center;padding:80px 0}
+.contact h2{font-size:34px}
+.contact .cta{justify-content:center;margin-top:20px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px;text-align:center}
+@media (max-width:860px){
+  nav ul{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .proj,.proj:nth-child(even){grid-template-columns:1fr}
+  .proj:nth-child(even) .shot{order:0}
+  .grid2{grid-template-columns:1fr}
+  .skills{grid-template-columns:repeat(2,1fr)}
+  header.hero{padding:56px 0 44px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Vihar<span>.</span>N</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Data engineer · Building energy · Bengaluru</p>
+    <h1>I turn building data into <em>energy savings</em>.</h1>
+    <p class="lede">I build data platforms for commercial buildings: pipelines from building management systems (BMS), energy analytics, tenant billing and KPI dashboards. On the side, I build AI tools that find the waste facility teams can't see.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See my work</a>
+      <a class="btn" href="https://www.linkedin.com/in/vihar001/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/viharnani" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="mailto:viharvihar18@gmail.com">Email me</a>
+    </div>
+    <div class="stats" aria-label="Highlights">
+      <div class="stat"><b>BMS → SQL</b><span>CDC pipelines into analytics</span></div>
+      <div class="stat"><b>BACnet</b><span>Open-source port, upstream PR approved</span></div>
+      <div class="stat"><b>4</b><span>Global hackathon builds in 2026</span></div>
+      <div class="stat"><b>₹ / kWh</b><span>Every insight priced in money</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Selected projects</h2>
+    <p class="sub">Each one tackles a real problem in buildings and energy, ships with a working demo, and has code you can read.</p>
+    <div class="projects">
+
+      <article class="proj">
+        <div class="shot"><img src="assets/ghost.jpg" alt="Ghost in the Plant Room dashboard at 2 AM showing two energy-waste alerts" loading="lazy" width="960" height="540"></div>
+        <div class="body">
+          <span class="tag">Kiroween 2026 · Resurrection</span>
+          <h3>Ghost in the Plant Room</h3>
+          <p>Brings a dead 1998 building controller back to life. It decodes cryptic BMS point names, shows the HVAC plant live, and catches energy waste in rupees.</p>
+          <ul>
+            <li>Six real waste rules (night tower fan, simultaneous heat/cool, low ΔT, short-cycling, setpoint drift, after-hours AHUs), each with evidence and a fix</li>
+            <li>“Ask the Ghost”: plain-English answers from live data, citing the points it used</li>
+            <li>Built spec-first with Kiro; 116 tests including property-based checks</li>
+          </ul>
+          <div class="chips"><span>TypeScript</span><span>React</span><span>fast-check</span><span>Kiro</span></div>
+          <div class="links">
+            <a href="https://viharnani.github.io/ghost-in-the-plant-room/" target="_blank" rel="noopener">Live demo →</a>
+            <a href="https://youtu.be/Gn65Ps9mi9c" target="_blank" rel="noopener">Video</a>
+            <a href="https://github.com/viharnani/ghost-in-the-plant-room" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="shot"><img src="assets/plantlink.jpg" alt="PlantLink architecture: Modbus meter to QNX gateway to BACnet MS/TP" loading="lazy" width="960" height="540"></div>
+        <div class="body">
+          <span class="tag">QNX Global Hackathon 2026 · Open source</span>
+          <h3>PlantLink: BACnet MS/TP for QNX 8.0</h3>
+          <p>Ports the BACnet MS/TP data link, the RS-485 protocol most HVAC controllers speak, from the open-source bacnet-stack to the QNX real-time OS. A QNX box can then poll Modbus energy meters and publish them to a building's BACnet network.</p>
+          <ul>
+            <li>Real-time MS/TP thread with measured turnaround timing</li>
+            <li>Upstream pull request to bacnet-stack, approved by the maintainer</li>
+          </ul>
+          <div class="chips"><span>C</span><span>QNX</span><span>BACnet</span><span>Modbus</span><span>RS-485</span></div>
+          <div class="links">
+            <a href="https://github.com/bacnet-stack/bacnet-stack/pull/1644" target="_blank" rel="noopener">Upstream PR →</a>
+            <a href="https://youtu.be/tQGJDAzpM4s" target="_blank" rel="noopener">Video</a>
+            <a href="https://github.com/viharnani/plantlink" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="shot" style="padding:28px">
+          <svg viewBox="0 0 420 240" role="img" aria-label="Plant Room flow: BMS alarms into an agent that writes Jira work orders" style="width:100%;height:auto">
+            <rect x="8" y="88" width="104" height="64" rx="10" fill="#111a2c" stroke="#1f2b44"/><text x="60" y="117" fill="#e7edf7" font-family="system-ui" font-size="15" text-anchor="middle">BMS</text><text x="60" y="137" fill="#93a1b8" font-family="system-ui" font-size="11" text-anchor="middle">alarms + meters</text>
+            <rect x="158" y="70" width="118" height="100" rx="12" fill="#0f2a22" stroke="#34d399"/><text x="217" y="110" fill="#34d399" font-family="system-ui" font-size="15" font-weight="700" text-anchor="middle">Plant Room</text><text x="217" y="130" fill="#93a1b8" font-family="system-ui" font-size="11" text-anchor="middle">baseline · drift</text><text x="217" y="146" fill="#93a1b8" font-family="system-ui" font-size="11" text-anchor="middle">recurring faults · ₹</text>
+            <rect x="320" y="34" width="92" height="56" rx="10" fill="#111a2c" stroke="#1f2b44"/><text x="366" y="67" fill="#e7edf7" font-family="system-ui" font-size="13" text-anchor="middle">Rovo agent</text>
+            <rect x="320" y="150" width="92" height="56" rx="10" fill="#111a2c" stroke="#1f2b44"/><text x="366" y="183" fill="#e7edf7" font-family="system-ui" font-size="13" text-anchor="middle">Jira ticket</text>
+            <path d="M112 120h40M276 104l38-30M276 136l38 30" stroke="#fbbf24" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="tag">Atlassian Codegeist 2026</span>
+          <h3>Plant Room: an AI agent for building operations</h3>
+          <p>Connects the BMS to Jira. Facility teams ask “where are we losing money this week?” and get grounded answers in kWh and ₹. Critical alarms become one enriched, de-duplicated work order per asset.</p>
+          <ul>
+            <li>Baseline model, load-drift detection, and “every Monday 08:00–11:00” recurring-fault patterns</li>
+            <li>The same tools are exposed over MCP, so engineers can ask from any AI client</li>
+          </ul>
+          <div class="chips"><span>Atlassian Forge</span><span>Rovo</span><span>MCP</span><span>Node.js</span></div>
+          <div class="links">
+            <a href="https://github.com/viharnani/plant-room" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="shot"><img src="assets/bolokhata.jpg" alt="Bolo Khata app: tap the mic and speak a credit entry in Hinglish" loading="lazy" width="960" height="540"></div>
+        <div class="body">
+          <span class="tag">Scaler × Wispr Flow · Build for Bharat</span>
+          <h3>Bolo Khata: a voice ledger for kirana shops</h3>
+          <p>Shopkeepers say “Ramesh ko 340 ka udhaar” and the entry is written, read back aloud and confirmed. It handles Hindi and English, with no typing, menus or API keys.</p>
+          <ul>
+            <li>Rule-based Hinglish parser with Devanagari-to-Roman name matching</li>
+            <li>Asks “Kaun sa Ramesh?” instead of guessing</li>
+          </ul>
+          <div class="chips"><span>JavaScript</span><span>Web Speech API</span><span>Node.js</span><span>Docker</span></div>
+          <div class="links">
+            <a href="https://github.com/viharnani/bolo-khata" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience &amp; education</h2>
+    <p class="sub">Day to day, I keep the data behind multi-building energy platforms flowing and trustworthy.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Software Engineer 1, digital blanket®</h3>
+        <p class="meta">Bengaluru · Sep 2025 – present</p>
+        <ul>
+          <li>Build change-data-capture pipelines (Debezium, Kafka Connect) that sync operational MySQL into PostgreSQL reporting databases</li>
+          <li>Design reporting schemas, triggers, stored procedures and materialized views for analytics</li>
+          <li>Build Apache Superset dashboards for energy monitoring, tenant billing and KPI tracking across multi-building sites</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Education</h3>
+        <p class="meta">PES University</p>
+        <ul>
+          <li>B.Tech, Computer Science</li>
+        </ul>
+        <p class="meta" style="margin-top:18px">NextLeap</p>
+        <ul>
+          <li>Product Management Fellowship</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">Data engineering, with the building-systems knowledge to know what the data means.</p>
+    <div class="skills">
+      <div><h4>Data</h4><p>PostgreSQL, MySQL, SQL, CDC (Debezium, Kafka Connect), materialized views, data quality</p></div>
+      <div><h4>Analytics</h4><p>Apache Superset, KPI design, energy baselines, anomaly and waste detection</p></div>
+      <div><h4>Buildings</h4><p>BMS, HVAC plant behaviour, BACnet, Modbus, energy metering, tenant billing</p></div>
+      <div><h4>Build</h4><p>Python, TypeScript, React, Node.js, C, Docker, AI agents, MCP</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk buildings, energy and data</h2>
+    <p class="sub" style="margin:0 auto">I'm interested in climate-tech, proptech and energy teams that need clean data and real savings. A message is the fastest way to reach me.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:viharvihar18@gmail.com">viharvihar18@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/vihar001/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/viharnani" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Vihar N · Bengaluru, India</div>
+</footer>
+</body>
+</html>
