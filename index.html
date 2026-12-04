@@ -76,6 +76,11 @@ h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
 .case p:last-child{margin-bottom:0}
 .case b{color:var(--ink)}
 code{font-family:var(--mono);font-size:.88em;color:var(--amber);background:#0b1220;border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.impact{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.impact div{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0b1220}
+.impact b{display:block;font-family:var(--mono);font-size:22px;color:var(--accent);margin-bottom:4px}
+.impact span{font-size:14px;color:#cbd5e4}
+@media (max-width:860px){.impact{grid-template-columns:1fr 1fr}}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 16px}
 .flow span{font-family:var(--mono);font-size:13px;background:#0b1220;border:1px solid var(--line);border-radius:8px;padding:8px 12px;line-height:1.3;color:var(--ink)}
 .flow small{color:var(--muted);font-size:11px}
@@ -225,65 +230,20 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 
 <section id="production">
   <div class="wrap">
-    <h2>Production data engineering</h2>
-    <p class="sub">What it takes to keep building-energy data flowing in production: real problems from my day job, with client details removed.</p>
-    <div class="cases">
-      <article class="case">
-        <p class="eyebrow">Architecture</p>
-        <h3>From BMS databases to dashboards in near real time</h3>
-        <div class="flow" aria-label="Pipeline: MySQL to Debezium to Kafka to JDBC sink to PostgreSQL to Superset">
-          <span>MySQL<br><small>BMS &amp; app modules</small></span><i>→</i>
-          <span>Debezium<br><small>binlog CDC</small></span><i>→</i>
-          <span>Kafka Connect<br><small>topics</small></span><i>→</i>
-          <span>JDBC sink<br><small>upserts</small></span><i>→</i>
-          <span>PostgreSQL<br><small>reporting DB</small></span><i>→</i>
-          <span>Superset<br><small>energy · billing · KPIs</small></span>
-        </div>
-        <p>Operational MySQL databases (trend data from building systems, plus asset, tenant and facility modules) are streamed with change data capture into a PostgreSQL reporting database. There, triggers, stored procedures, pg_cron jobs and materialized views enrich raw rows into analytics-ready tables for Superset dashboards: energy monitoring, tenant billing, chiller and cooling performance, and executive KPIs across multi-building sites.</p>
-      </article>
-
-      <div class="grid2">
-        <article class="case">
-          <p class="eyebrow">Problem → fix</p>
-          <h3>Binlog expiry took down every source connector</h3>
-          <p><b>Problem:</b> when MySQL purged binary logs before Debezium had read them, all source connectors failed at once and dashboards went stale.</p>
-          <p><b>Fix:</b> reset connector offsets and restarted from the current position using schema-only snapshots. Then backfilled the gap from MySQL exports into PostgreSQL with <code>\COPY</code> and <code>ON CONFLICT DO NOTHING</code>, followed by enrichment passes.</p>
-          <p><b>Result:</b> pipelines recovered without re-streaming history, and a repeatable runbook for the next time.</p>
-        </article>
-        <article class="case">
-          <p class="eyebrow">Problem → fix</p>
-          <h3>A 52-million-message snapshot flood</h3>
-          <p><b>Problem:</b> a connector restarted with <code>snapshot.mode: initial</code> re-read entire multi-year trend tables, building up 52M+ messages of consumer lag.</p>
-          <p><b>Fix:</b> reset sink offsets to latest, moved connectors on large tables to <code>schema_only</code>, and handled history through controlled bulk backfills instead of streaming.</p>
-          <p><b>Result:</b> lag cleared, and large-table snapshots can no longer flood the cluster.</p>
-        </article>
-        <article class="case">
-          <p class="eyebrow">Problem → fix</p>
-          <h3>Rebuilding a corrupted Kafka Connect setup</h3>
-          <p><b>Problem:</b> a bad configuration change broke the sink connectors. Duplicate-key violations, missing primary keys and <code>schemas.enable</code> converter mismatches stopped data landing in PostgreSQL.</p>
-          <p><b>Fix:</b> reinstalled the Confluent JDBC sink plugin, aligned converter settings end to end, added primary-key constraints and made sinks idempotent upserts.</p>
-          <p><b>Result:</b> a clean, consistent pipeline that tolerates replays.</p>
-        </article>
-        <article class="case">
-          <p class="eyebrow">Problem → fix</p>
-          <h3>Dashboards that saturated disk I/O</h3>
-          <p><b>Problem:</b> full-history materialized-view refreshes on pg_cron were saturating disk IOPS. Raw sensor tables had grown past 750M rows.</p>
-          <p><b>Fix:</b> switched to incremental refreshes every few hours, retired unused views, dropped redundant indexes and planned a table swap to trim raw history.</p>
-          <p><b>Result:</b> fresh dashboards without starving the server.</p>
-        </article>
-        <article class="case">
-          <p class="eyebrow">Data quality</p>
-          <h3>Tenants billed to the wrong zone</h3>
-          <p><b>Problem:</b> billing procedures used <code>DISTINCT ON</code> without an <code>ORDER BY</code> or a soft-delete filter, so tenant-to-meter mapping could change from run to run.</p>
-          <p><b>Fix:</b> found the root cause, added deterministic ordering and deleted-row filters, and built a reporting map that disambiguates tenants with the same name across buildings.</p>
-          <p><b>Result:</b> billing you can explain to a tenant.</p>
-        </article>
-        <article class="case">
-          <p class="eyebrow">Now</p>
-          <h3>Designing multi-tenant analytics</h3>
-          <p>The application is moving to a shared schema with a tenant ID on every table. I own the reporting side: carrying tenant IDs through CDC, tenant-scoped Superset access through the app's token login, and an all-tenant view for admins.</p>
-          <p>Also building a lean CDC stack on a resource-constrained production server, turning slow MySQL dashboard queries into flat PostgreSQL tables.</p>
-        </article>
+    <h2>Production impact</h2>
+    <p class="sub">At my day job I run the data pipelines behind a multi-building energy and tenant-billing platform.</p>
+    <div class="case">
+      <div class="flow" aria-label="Pipeline: MySQL to Debezium to Kafka Connect to PostgreSQL to Superset">
+        <span>MySQL<br><small>BMS &amp; app data</small></span><i>→</i>
+        <span>Debezium + Kafka<br><small>CDC</small></span><i>→</i>
+        <span>PostgreSQL<br><small>reporting DB</small></span><i>→</i>
+        <span>Superset<br><small>energy · billing · KPIs</small></span>
+      </div>
+      <div class="impact">
+        <div><b>52M+</b><span>message backlog cleared after a snapshot flood, with safeguards so it can't recur</span></div>
+        <div><b>750M+</b><span>row sensor tables kept fast with incremental refreshes instead of full reloads</span></div>
+        <div><b>0</b><span>random tenant assignments in billing after fixing a non-deterministic mapping bug</span></div>
+        <div><b>Multi-tenant</b><span>analytics design I own as the platform moves to a shared schema</span></div>
       </div>
     </div>
   </div>
